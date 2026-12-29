@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { ArrowRight, CalendarDays, Check, Circle, Heart, Users } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -21,11 +21,27 @@ export default function WeddingPlanner() {
   const [budget, setBudget] = useState(800000);
   const [guests, setGuests] = useState(250);
   const [date, setDate] = useState("");
+  const [today, setToday] = useState("");
+  const [dateError, setDateError] = useState("");
   const [checked, setChecked] = useState([false, false, false, false]);
   const progress = useMemo(() => Math.round((checked.filter(Boolean).length / tasks.length) * 100), [checked]);
+
+  useEffect(() => {
+    const now = new Date();
+    const localToday = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+    setToday(localToday);
+  }, []);
+
   const explorePlan = () => {
+    if (!date || (today && date < today)) {
+      setDateError(!date ? "Choose your wedding date to continue." : "Choose today or a future date.");
+      document.getElementById("wedding-date")?.focus();
+      return;
+    }
+
+    setDateError("");
     const params = new URLSearchParams({ budget: String(budget), guests: String(guests), done: checked.map((value) => value ? "1" : "0").join("") });
-    if (date) params.set("date", date);
+    params.set("date", date);
     router.push(`/explore-plan?${params.toString()}`);
   };
 
@@ -41,7 +57,8 @@ export default function WeddingPlanner() {
           <div className="p-6 sm:p-9 lg:p-10">
             <div className="flex items-center justify-between"><div><p className="text-xs font-bold uppercase tracking-[.18em] text-[#a95f65]">Your starting point</p><h3 className="mt-2 font-serif text-2xl text-[#342725]">Make it yours</h3></div><div className="flex h-11 w-11 items-center justify-center rounded-full bg-white text-[#a95f65]"><CalendarDays size={19} /></div></div>
             <label htmlFor="wedding-date" className="mt-8 block text-sm font-semibold text-[#514541]">When are you celebrating?</label>
-            <input id="wedding-date" type="date" value={date} onChange={(event) => setDate(event.target.value)} className="mt-2 w-full rounded-xl border border-[#e8dcd5] bg-white px-4 py-3 text-sm text-[#514541] outline-none transition focus:border-[#a95f65] focus:ring-4 focus:ring-[#a95f65]/10" />
+            <input id="wedding-date" type="date" required min={today || undefined} aria-invalid={Boolean(dateError)} aria-describedby={dateError ? "wedding-date-error" : undefined} value={date} onChange={(event) => { const nextDate = event.target.value; setDate(nextDate); setDateError(nextDate && today && nextDate < today ? "Choose today or a future date." : ""); }} className={`mt-2 w-full rounded-xl border bg-white px-4 py-3 text-sm text-[#514541] outline-none transition focus:ring-4 focus:ring-[#a95f65]/10 ${dateError ? "border-[#c84b4b] focus:border-[#c84b4b]" : "border-[#e8dcd5] focus:border-[#a95f65]"}`} />
+            {dateError && <p id="wedding-date-error" role="alert" className="mt-2 text-xs font-medium text-[#b74646]">{dateError}</p>}
             <div className="mt-7 flex items-center justify-between"><label htmlFor="guest-count" className="text-sm font-semibold text-[#514541]">Guest list</label><span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-sm font-semibold text-[#a95f65]"><Users size={15} />{guests}</span></div>
             <input id="guest-count" type="range" min="30" max="600" step="10" value={guests} onChange={(event) => setGuests(Number(event.target.value))} className="mt-4 h-2 w-full cursor-pointer accent-[#a95f65]" />
             <div className="mt-1 flex justify-between text-xs text-[#9a8d86]"><span>30 guests</span><span>600 guests</span></div>

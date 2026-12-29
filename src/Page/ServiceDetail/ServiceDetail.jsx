@@ -32,7 +32,7 @@ export default function ServiceDetail({ slug }) {
   const Icon = service.icon;
 
   return (
-    <main className="min-h-screen bg-[#fbf8f5] px-4 pb-20 pt-28 sm:px-7 sm:pt-5 lg:px-10">
+    <main className="min-h-screen bg-[#fbf8f5] px-4 pb-20 pt-4 sm:px-7 sm:pt-5 lg:px-10">
       <div className="mx-auto max-w-6xl">
         <Link href="/#services" className="group mb-8 inline-flex items-center gap-2 rounded-full bg-[#a95f65] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#914e55]"><ArrowLeft size={16} /> All services</Link>
         <div className="mt-6 grid items-center gap-8 lg:grid-cols-[.95fr_1.05fr] lg:gap-12">

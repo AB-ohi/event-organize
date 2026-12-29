@@ -10,7 +10,7 @@ export default async function VenuePage({ params }) {
   if (!venue) return <main className="mx-auto max-w-4xl px-4 py-32 text-center text-gray-500">We couldn’t find that venue. <Link className="text-[#a95f65] underline" href="/#venue">Browse venues</Link></main>;
 
   return (
-    <main className="mx-auto max-w-5xl px-4 py-16 sm:px-6">
+    <main className="mx-auto max-w-5xl px-4 pt-4 pb-16 sm:px-6">
       <Link href="/#venue" className="group mb-8 inline-flex items-center gap-2 rounded-full bg-[#a95f65] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#914e55]"><ArrowLeft size={15} className="transition-transform group-hover:-translate-x-0.5" /> Back to venues</Link>
       <div className="animate-enter relative h-72 overflow-hidden rounded-2xl bg-[#f5e9e3] sm:h-96"><Image src={venue.img} alt={venue.name} fill priority sizes="(max-width: 768px) 100vw, 80vw" className="object-cover" /><span className="absolute left-4 top-4 rounded-full bg-white/90 px-4 py-1.5 text-xs font-semibold text-[#a95f65]">{venue.type}</span></div>
       <div className="mt-8">
