@@ -2,15 +2,14 @@ import Contact from "@/Component/HomeComponent/Contact/Contact";
 import Dresses from "@/Component/HomeComponent/Dresses/Dresses";
 import Services from "@/Component/HomeComponent/Services/Services";
 import Venue from "@/Component/HomeComponent/Venue/Venue";
+import WeddingPlanner from "@/Page/Home/HomeBody/WeddingPlanner";
 
 
 
 const Body = () => {
   return (
     <div>
-      <section id="hero">
-      </section>
-
+      <WeddingPlanner />
       <section id="services">
         <Services />
       </section>

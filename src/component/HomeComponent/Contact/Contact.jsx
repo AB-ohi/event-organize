@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { motion } from "framer-motion";
 import { Mail,  MapPin, Send,Phone } from "lucide-react";
 import { FaFacebook } from "react-icons/fa";
 import { BsInstagram } from "react-icons/bs";
@@ -48,17 +47,11 @@ const Contact = () => {
   };
 
   return (
-    <section className="overflow-hidden bg-[#fff5f8] px-4 py-16 sm:px-6 lg:px-8">
+    <section className="overflow-hidden bg-[#fbf8f5] px-4 py-16 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-7xl">
         {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.5 }}
-          className="mx-auto mb-12 max-w-2xl text-center"
-        >
-          <span className="text-sm font-semibold uppercase tracking-wider text-[#FF477E]">
+        <div className="animate-enter mx-auto mb-12 max-w-2xl text-center">
+          <span className="text-sm font-semibold uppercase tracking-wider text-[#a95f65]">
             Get In Touch
           </span>
           <h2 className="mt-2 text-3xl font-bold text-gray-900 sm:text-4xl">
@@ -67,16 +60,12 @@ const Contact = () => {
           <p className="mt-3 text-gray-500">
             Have a question or ready to book? Reach out and we'll get back to you soon.
           </p>
-        </motion.div>
+        </div>
 
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-5">
           {/* Left: Contact Info */}
-          <motion.div
-            initial={{ opacity: 0, x: -40 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.5 }}
-            className="flex flex-col justify-between rounded-2xl bg-[#FF477E] p-8 text-white lg:col-span-2"
+          <div
+            className="flex flex-col justify-between rounded-2xl bg-[#a95f65] p-8 text-white lg:col-span-2"
           >
             <div>
               <h3 className="text-xl font-semibold">Contact Information</h3>
@@ -119,16 +108,12 @@ const Contact = () => {
                 <FaFacebook size={18} />
               </a>
             </div>
-          </motion.div>
+          </div>
 
           {/* Right: Form */}
-          <motion.form
+          <form
             onSubmit={handleSubmit}
-            initial={{ opacity: 0, x: 40 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.5 }}
-            className="flex flex-col gap-5 rounded-2xl border border-[#fde2ea] bg-white p-8 shadow-sm lg:col-span-3"
+            className="flex flex-col gap-5 rounded-2xl border border-[#eee5df] bg-white p-8 shadow-sm lg:col-span-3"
           >
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
               <div className="flex flex-col gap-1.5">
@@ -142,7 +127,7 @@ const Contact = () => {
                   onChange={handleChange}
                   required
                   placeholder="Your name"
-                  className="rounded-xl border border-gray-200 px-4 py-2.5 text-sm outline-none transition-colors duration-300 focus:border-[#FF477E]"
+                  className="rounded-xl border border-gray-200 px-4 py-2.5 text-sm outline-none transition-colors duration-300 focus:border-[#a95f65]"
                 />
               </div>
 
@@ -157,7 +142,7 @@ const Contact = () => {
                   onChange={handleChange}
                   required
                   placeholder="+880 1XXX-XXXXXX"
-                  className="rounded-xl border border-gray-200 px-4 py-2.5 text-sm outline-none transition-colors duration-300 focus:border-[#FF477E]"
+                  className="rounded-xl border border-gray-200 px-4 py-2.5 text-sm outline-none transition-colors duration-300 focus:border-[#a95f65]"
                 />
               </div>
             </div>
@@ -173,7 +158,7 @@ const Contact = () => {
                 onChange={handleChange}
                 required
                 placeholder="you@example.com"
-                className="rounded-xl border border-gray-200 px-4 py-2.5 text-sm outline-none transition-colors duration-300 focus:border-[#FF477E]"
+                  className="rounded-xl border border-gray-200 px-4 py-2.5 text-sm outline-none transition-colors duration-300 focus:border-[#a95f65]"
               />
             </div>
 
@@ -188,30 +173,24 @@ const Contact = () => {
                 required
                 rows={5}
                 placeholder="Tell us about your event..."
-                className="resize-none rounded-xl border border-gray-200 px-4 py-2.5 text-sm outline-none transition-colors duration-300 focus:border-[#FF477E]"
+                  className="resize-none rounded-xl border border-gray-200 px-4 py-2.5 text-sm outline-none transition-colors duration-300 focus:border-[#a95f65]"
               />
             </div>
 
-            <motion.button
+            <button
               type="submit"
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.97 }}
-              className="mt-2 flex items-center justify-center gap-2 rounded-xl bg-[#FF477E] px-6 py-3 text-sm font-semibold text-white transition-colors duration-300 hover:bg-[#e63a6d]"
+              className="mt-2 flex items-center justify-center gap-2 rounded-xl bg-[#a95f65] px-6 py-3 text-sm font-semibold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[#914e55] active:translate-y-0"
             >
               <Send size={16} />
               {submitted ? "Message Sent!" : "Send Message"}
-            </motion.button>
+            </button>
 
             {submitted && (
-              <motion.p
-                initial={{ opacity: 0, y: -10 }}
-                animate={{ opacity: 1, y: 0 }}
-                className="text-center text-sm font-medium text-green-600"
-              >
+              <p className="text-center text-sm font-medium text-green-600">
                 Thank you! We'll get back to you soon.
-              </motion.p>
+              </p>
             )}
-          </motion.form>
+          </form>
         </div>
       </div>
     </section>

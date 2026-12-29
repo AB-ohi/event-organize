@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f3f1f1;
-  --foreground: #171717;
+  --background: #fbf8f5;
+  --foreground: #342725;
 }
 
 @theme inline {
@@ -12,15 +12,56 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #f3f1f1;
-    --foreground: #f3f1f1;
-  }
-}
-
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+::selection { background: #e9c7c6; color: #342725; }
+
+@keyframes soft-enter {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes reveal-progress {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+
+.animate-enter { animation: soft-enter 320ms ease-out both; }
+.scroll-reveal { opacity: 1; transform: none; }
+.timeline-scroll-root { view-timeline-name: --wedding-timeline; view-timeline-axis: block; }
+.timeline-fill { transform: scaleY(0); transform-origin: top; }
+
+@supports (animation-timeline: view()) {
+  .scroll-reveal {
+    animation: soft-enter linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 34%;
+  }
+
+  .timeline-fill {
+    animation: reveal-progress linear both;
+    animation-timeline: --wedding-timeline;
+    animation-range: entry 0% exit 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .scroll-reveal,
+  .timeline-fill {
+    animation: none !important;
+    opacity: 1;
+    transform: none;
+  }
 }

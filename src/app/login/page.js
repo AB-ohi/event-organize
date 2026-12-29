@@ -4,7 +4,6 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
-import { motion } from "framer-motion";
 import { Mail, Lock, Eye, EyeOff } from "lucide-react";
 import logo from "../../../public/home/commonImg/logo.png";
 
@@ -38,12 +37,7 @@ const LoginPage = () => {
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-[#fff5f8] px-4 py-12">
-      <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, ease: "easeOut" }}
-        className="w-full max-w-md rounded-2xl border border-[#fde2ea] bg-white p-8 shadow-lg shadow-pink-100/50"
-      >
+      <div className="animate-enter w-full max-w-md rounded-2xl border border-[#fde2ea] bg-white p-8 shadow-lg shadow-pink-100/50">
         {/* Logo */}
         <div className="mb-6 flex justify-center">
           <Link href="/">
@@ -65,13 +59,9 @@ const LoginPage = () => {
 
         {/* Error message */}
         {error && (
-          <motion.div
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="mb-5 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-600"
-          >
+          <div className="mb-5 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-600">
             {error}
-          </motion.div>
+          </div>
         )}
 
         {/* Form */}
@@ -136,15 +126,13 @@ const LoginPage = () => {
           </div>
 
           {/* Submit */}
-          <motion.button
+          <button
             type="submit"
             disabled={loading}
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.97 }}
-            className="mt-2 rounded-xl bg-[#FF477E] py-3 text-sm font-semibold text-white transition-colors duration-300 hover:bg-[#e63a6d] disabled:cursor-not-allowed disabled:bg-gray-300"
+            className="mt-2 rounded-xl bg-[#FF477E] py-3 text-sm font-semibold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[#e63a6d] active:translate-y-0 disabled:cursor-not-allowed disabled:bg-gray-300"
           >
             {loading ? "Logging in..." : "Login"}
-          </motion.button>
+          </button>
         </form>
 
         {/* Divider */}
@@ -190,7 +178,7 @@ const LoginPage = () => {
             Register
           </Link>
         </p>
-      </motion.div>
+      </div>
     </div>
   );
 };

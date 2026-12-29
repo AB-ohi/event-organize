@@ -1,16 +1,12 @@
 "use client";
 
 import { CheckCircle2, X } from "lucide-react";
-import { motion } from "framer-motion";
 
 const ServiceInfo = ({ selectCategory, onClose }) => {
   if (!selectCategory) return null;
 
   return (
-    <motion.div
-      initial={{ opacity: 0, scale: 0.95, y: 20 }}
-      animate={{ opacity: 1, scale: 1, y: 0 }}
-      transition={{ duration: 0.3, ease: "easeOut" }}
+    <div
       className="relative m-auto w-[90%] max-w-md rounded-2xl border border-[#fde2ea] bg-white p-6 shadow-xl sm:w-[57%]"
     >
       {/* Close button */}
@@ -53,7 +49,7 @@ const ServiceInfo = ({ selectCategory, onClose }) => {
       <button className="mt-8 w-full rounded-full bg-[#FF477E] py-3 text-sm font-semibold text-white transition-colors duration-300 hover:bg-[#e63a6d]">
         Confirm & Book
       </button>
-    </motion.div>
+    </div>
   );
 };
 
