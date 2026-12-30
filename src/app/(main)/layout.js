@@ -1,4 +1,4 @@
-import Navbar from "@/Component/shared/navbar/navbar";
+import Navbar from "@/component/shared/navbar/navbar";
 
 export default function MainLayout({ children }) {
   return (

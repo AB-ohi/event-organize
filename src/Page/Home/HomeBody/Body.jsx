@@ -1,7 +1,7 @@
-import Contact from "@/Component/HomeComponent/Contact/Contact";
-import Dresses from "@/Component/HomeComponent/Dresses/Dresses";
-import Services from "@/Component/HomeComponent/Services/Services";
-import Venue from "@/Component/HomeComponent/Venue/Venue";
+import Contact from "@/component/HomeComponent/Contact/Contact";
+import Dresses from "@/component/HomeComponent/Dresses/Dresses";
+import Services from "@/component/HomeComponent/Services/Services";
+import Venue from "@/component/HomeComponent/Venue/Venue";
 import WeddingPlanner from "@/Page/Home/HomeBody/WeddingPlanner";
 
 
