@@ -29,7 +29,7 @@ export default function Services() {
                   {service.img ? <Image src={service.img} alt={service.name} fill sizes="(max-width: 768px) 100vw, 25vw" className="object-cover transition-transform duration-300 group-hover:scale-[1.04]" /> : <div className="flex h-full items-center justify-center"><Icon size={40} className="text-[#a95f65] opacity-40" /></div>}
                 </div>
                 <div className="flex flex-1 flex-col gap-2 p-5">
-                  <div className="flex items-center justify-between gap-3"><h3 className="text-base font-semibold text-gray-900 transition-colors group-hover:text-[#a95f65]">{service.name}</h3><ArrowUpRight size={18} className="shrink-0 text-gray-300 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#a95f65]" /></div>
+                  <div className="flex items-center justify-between gap-3"><h3 className="text-base font-semibold text-[#342725] transition-colors group-hover:text-[#a95f65]">{service.name}</h3><ArrowUpRight size={18} className="shrink-0 text-gray-300 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#a95f65]" /></div>
                   <p className="text-sm leading-relaxed text-gray-500">{service.desc}</p>
                 </div>
               </button>
