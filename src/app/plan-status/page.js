@@ -1,4 +1,4 @@
-import PlanStatusLookup from "@/Component/Plan/PlanStatusLookup";
+import PlanStatusLookup from "@/component/Plan/PlanStatusLookup";
 
 export const metadata = { title: "Find your Wish plan" };
 

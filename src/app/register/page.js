@@ -1,4 +1,4 @@
-import CustomerRegister from "@/Component/Plan/CustomerRegister";
+import CustomerRegister from "@/component/Plan/CustomerRegister";
 
 export const metadata = { title: "Create your Wish account" };
 

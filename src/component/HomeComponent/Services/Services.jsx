@@ -5,7 +5,7 @@ import { ArrowUpRight, Calendar, MapPin, Sparkles, Camera, Utensils, Palette, Mu
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { Skeleton } from "@/component/shared/LoadingSkeleton";
-import { useLocale } from "@/Component/shared/locale-context";
+import { useLocale } from "@/component/shared/locale-context";
 
 const serviceIcons = { planning: Calendar, "venue-booking": MapPin, makeup: Sparkles, photography: Camera, catering: Utensils, decoration: Palette, entertainment: Music, cakes: CakeSlice, mehendi: Flower2, invitations: Mail, transport: Car, accommodation: Hotel, attire: Shirt };
 

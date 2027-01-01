@@ -6,7 +6,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Eye, EyeOff, LockKeyhole, Mail } from "lucide-react";
 import logo from "../../../public/home/commonImg/logo.png";
-import { useLocale } from "@/Component/shared/locale-context";
+import { useLocale } from "@/component/shared/locale-context";
 
 export default function CustomerLogin() {
   const { t } = useLocale();

@@ -1,5 +1,5 @@
 import "./globals.css";
-import { LocaleProvider } from "@/Component/shared/LocaleProvider";
+import { LocaleProvider } from "@/component/shared/LocaleProvider";
 
 export const metadata = {
   title: "Wish | Plan a Wedding That Feels Like You",

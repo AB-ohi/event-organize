@@ -5,7 +5,7 @@ import { MapPin, ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { Skeleton } from "@/component/shared/LoadingSkeleton";
-import { useLocale } from "@/Component/shared/locale-context";
+import { useLocale } from "@/component/shared/locale-context";
 
 export default function Venue() {
   const router = useRouter();

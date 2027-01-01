@@ -1,8 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useSyncExternalStore } from "react";
-import { LocaleContext } from "@/Component/shared/locale-context";
-export { useLocale } from "@/Component/shared/locale-context";
+import { LocaleContext } from "@/component/shared/locale-context";
+export { useLocale } from "@/component/shared/locale-context";
 
 const bn = {
   "Planner": "পরিকল্পনা", "Services": "সেবাসমূহ", "Venues": "ভেন্যু", "Dresses": "পোশাক", "Log in": "লগ ইন", "My account": "আমার অ্যাকাউন্ট", "Let's talk": "কথা বলুন", "Preferences": "পছন্দসমূহ", "Appearance": "থিম", "Light": "লাইট", "Dark": "ডার্ক", "Language": "ভাষা", "English": "ইংরেজি", "Bangla": "বাংলা",

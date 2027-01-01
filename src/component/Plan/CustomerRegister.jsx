@@ -8,7 +8,7 @@ import {
   LoaderCircle,
   UserRoundPlus,
 } from "lucide-react";
-import { useLocale } from "@/Component/shared/locale-context";
+import { useLocale } from "@/component/shared/locale-context";
 
 export default function CustomerRegister({
   planToken = "",

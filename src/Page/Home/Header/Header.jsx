@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowDown, ArrowRight, CalendarDays, Check, Heart, Sparkles } from "lucide-react";
 import headerImage from "../../../../public/home/banner/bannerImg.webp";
-import { useLocale } from "@/Component/shared/locale-context";
+import { useLocale } from "@/component/shared/locale-context";
 
 const highlights = ["A plan made for you", "Trusted wedding services", "One lovely, clear budget"];
 

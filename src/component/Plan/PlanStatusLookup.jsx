@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { ArrowLeft, Search } from "lucide-react";
-import { useLocale } from "@/Component/shared/locale-context";
+import { useLocale } from "@/component/shared/locale-context";
 
 const money = (amount) => `৳${Math.round(Number(amount) || 0).toLocaleString("en-BD")}`;
 const statusLabel = { new: "Received", contacted: "Team contacted", quoted: "Quote prepared", booked: "Booked", closed: "Closed" };

@@ -1,6 +1,6 @@
 "use client";
 
-import { useLocale } from "@/Component/shared/locale-context";
+import { useLocale } from "@/component/shared/locale-context";
 
 export default function SiteFooter() {
   const { t } = useLocale();

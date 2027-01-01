@@ -6,8 +6,8 @@ import Link from "next/link";
 import { ArrowDown, ArrowLeft, ArrowRight, CalendarDays, Check, Circle, Heart, MapPin, Sparkles, Users, Wallet } from "lucide-react";
 import heroImage from "../../../public/home/banner/bannerImg.webp";
 import { buildPlanItems, getItemPrice } from "@/data/planCatalog";
-import PlanSubmit from "@/Component/Plan/PlanSubmit";
-import { useLocale } from "@/Component/shared/locale-context";
+import PlanSubmit from "@/component/Plan/PlanSubmit";
+import { useLocale } from "@/component/shared/locale-context";
 
 const formatMoney = (amount) => `৳${Math.round(amount).toLocaleString("en-BD")}`;
 

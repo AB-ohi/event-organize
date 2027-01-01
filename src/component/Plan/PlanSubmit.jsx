@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import { AlertCircle, ArrowLeft, Check, CheckCircle2, Copy, LoaderCircle, MessageCircle, Send, UserRoundPlus, X } from "lucide-react";
 import { getItemPrice } from "@/data/planCatalog";
-import { useLocale } from "@/Component/shared/locale-context";
+import { useLocale } from "@/component/shared/locale-context";
 
 const money = (amount) => `৳${Math.round(amount).toLocaleString("en-BD")}`;
 

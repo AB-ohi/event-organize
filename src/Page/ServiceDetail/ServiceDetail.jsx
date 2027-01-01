@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, Check, CircleCheck, Clock3, Calendar, MapPin, Sparkles, Camera, Utensils, Palette, Music, CakeSlice, Flower2, Mail, Car, Hotel, Shirt } from "lucide-react";
 import { Skeleton } from "@/component/shared/LoadingSkeleton";
-import { useLocale } from "@/Component/shared/locale-context";
+import { useLocale } from "@/component/shared/locale-context";
 
 const serviceIcons = { planning: Calendar, "venue-booking": MapPin, makeup: Sparkles, photography: Camera, catering: Utensils, decoration: Palette, entertainment: Music, cakes: CakeSlice, mehendi: Flower2, invitations: Mail, transport: Car, accommodation: Hotel, attire: Shirt };
 const packageIdsByService = {

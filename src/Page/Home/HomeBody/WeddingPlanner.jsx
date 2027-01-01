@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import { ArrowRight, CalendarDays, Check, Circle, Heart, Users } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useLocale } from "@/Component/shared/locale-context";
+import { useLocale } from "@/component/shared/locale-context";
 
 const allocations = [
   { name: "Venue & setup", share: 0.35, color: "bg-[#a95f65]" },

@@ -6,7 +6,7 @@ import Link from "next/link";
 import { ArrowLeft, ArrowRight, Check, Circle, Heart, Plus, Share2, Users, Wallet, X, AlertTriangle, ClipboardList, ChevronUp, CalendarDays } from "lucide-react";
 import { getItemPrice, getRecommendations, planCategories, planItems } from "@/data/planCatalog";
 import { useRouter } from "next/navigation";
-import { useLocale } from "@/Component/shared/locale-context";
+import { useLocale } from "@/component/shared/locale-context";
 
 const formatMoney = (amount) => `৳${Math.round(amount).toLocaleString("en-BD")}`;
 const checklist = ["Choose your wedding date", "Set a comfortable budget", "Make your guest list", "Find your venue"];

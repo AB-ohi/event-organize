@@ -1,5 +1,5 @@
 import Navbar from "@/component/shared/navbar/navbar";
-import SiteFooter from "@/Component/shared/SiteFooter";
+import SiteFooter from "@/component/shared/SiteFooter";
 
 export default function MainLayout({ children }) {
   return (

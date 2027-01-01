@@ -1,4 +1,4 @@
-import CustomerDashboard from "@/Component/Plan/CustomerDashboard";
+import CustomerDashboard from "@/component/Plan/CustomerDashboard";
 
 export const metadata = { title: "My Wish dashboard" };
 

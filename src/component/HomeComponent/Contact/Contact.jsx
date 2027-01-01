@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Mail,  MapPin, Send,Phone } from "lucide-react";
 import { FaFacebook } from "react-icons/fa";
 import { BsInstagram } from "react-icons/bs";
-import { useLocale } from "@/Component/shared/locale-context";
+import { useLocale } from "@/component/shared/locale-context";
 
 const contactInfo = [
   {

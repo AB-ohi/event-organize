@@ -1,4 +1,4 @@
-import CustomerLogin from "@/Component/Plan/CustomerLogin";
+import CustomerLogin from "@/component/Plan/CustomerLogin";
 
 export const metadata = { title: "Sign in to Wish" };
 
