@@ -12,6 +12,7 @@ const navItems = [
   { href: "/admin/reports", label: "Reports", icon: BarChart3 },
   { href: "/admin/catalog", label: "CMS catalog", icon: Layers3, adminOnly: true },
   { href: "/admin/users", label: "Team members", icon: Users, adminOnly: true },
+  { href: "/admin/customers", label: "Customers", icon: Heart, adminOnly: true },
 ];
 
 export default function AdminWorkspace({ children }) {

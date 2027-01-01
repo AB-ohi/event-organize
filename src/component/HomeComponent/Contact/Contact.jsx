@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Mail,  MapPin, Send,Phone } from "lucide-react";
 import { FaFacebook } from "react-icons/fa";
 import { BsInstagram } from "react-icons/bs";
+import { useLocale } from "@/Component/shared/locale-context";
 
 const contactInfo = [
   {
@@ -24,6 +25,7 @@ const contactInfo = [
 ];
 
 const Contact = () => {
+  const { t } = useLocale();
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -52,13 +54,13 @@ const Contact = () => {
         {/* Header */}
         <div className="animate-enter mx-auto mb-12 max-w-2xl text-center">
           <span className="text-sm font-semibold uppercase tracking-wider text-[#a95f65]">
-            Get In Touch
+            {t("Get In Touch")}
           </span>
           <h2 className="mt-2 text-3xl font-bold text-gray-900 sm:text-4xl">
-            Let&apos;s Plan Your Special Day
+            {t("Let's Plan Your Special Day")}
           </h2>
           <p className="mt-3 text-gray-500">
-            Have a question or ready to book? Reach out and we&apos;ll get back to you soon.
+            {t("Have a question or ready to book? Reach out and we’ll get back to you soon.")}
           </p>
         </div>
 
@@ -68,9 +70,9 @@ const Contact = () => {
             className="flex flex-col justify-between rounded-2xl bg-[#a95f65] p-8 text-white lg:col-span-2"
           >
             <div>
-              <h3 className="text-xl font-semibold">Contact Information</h3>
+              <h3 className="text-xl font-semibold">{t("Contact Information")}</h3>
               <p className="mt-2 text-sm text-white/80">
-                Fill up the form or reach us directly through the details below.
+                {t("Fill up the form or reach us directly through the details below.")}
               </p>
 
               <div className="mt-8 flex flex-col gap-6">
@@ -83,7 +85,7 @@ const Contact = () => {
                       </div>
                       <div>
                         <p className="text-xs uppercase tracking-wide text-white/70">
-                          {item.label}
+                          {t(item.label)}
                         </p>
                         <p className="text-sm font-medium">{item.value}</p>
                       </div>
@@ -118,7 +120,7 @@ const Contact = () => {
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
               <div className="flex flex-col gap-1.5">
                 <label className="text-sm font-medium text-gray-700">
-                  Full Name
+                  {t("Full Name")}
                 </label>
                 <input
                   type="text"
@@ -126,14 +128,14 @@ const Contact = () => {
                   value={formData.name}
                   onChange={handleChange}
                   required
-                  placeholder="Your name"
+                  placeholder={t("Your name")}
                   className="rounded-xl border border-gray-200 px-4 py-2.5 text-sm outline-none transition-colors duration-300 focus:border-[#a95f65]"
                 />
               </div>
 
               <div className="flex flex-col gap-1.5">
                 <label className="text-sm font-medium text-gray-700">
-                  Phone Number
+                  {t("Phone Number")}
                 </label>
                 <input
                   type="tel"
@@ -149,7 +151,7 @@ const Contact = () => {
 
             <div className="flex flex-col gap-1.5">
               <label className="text-sm font-medium text-gray-700">
-                Email Address
+                {t("Email Address")}
               </label>
               <input
                 type="email"
@@ -164,7 +166,7 @@ const Contact = () => {
 
             <div className="flex flex-col gap-1.5">
               <label className="text-sm font-medium text-gray-700">
-                Message
+                {t("Message")}
               </label>
               <textarea
                 name="message"
@@ -172,7 +174,7 @@ const Contact = () => {
                 onChange={handleChange}
                 required
                 rows={5}
-                placeholder="Tell us about your event..."
+                placeholder={t("Tell us about your event...")}
                   className="resize-none rounded-xl border border-gray-200 px-4 py-2.5 text-sm outline-none transition-colors duration-300 focus:border-[#a95f65]"
               />
             </div>
@@ -182,12 +184,12 @@ const Contact = () => {
               className="mt-2 flex items-center justify-center gap-2 rounded-xl bg-[#a95f65] px-6 py-3 text-sm font-semibold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[#914e55] active:translate-y-0"
             >
               <Send size={16} />
-              {submitted ? "Message Sent!" : "Send Message"}
+              {submitted ? t("Message Sent!") : t("Send Message")}
             </button>
 
             {submitted && (
               <p className="text-center text-sm font-medium text-green-600">
-                Thank you! We&apos;ll get back to you soon.
+                {t("Thank you! We’ll get back to you soon.")}
               </p>
             )}
           </form>

@@ -5,11 +5,13 @@ import { ArrowUpRight, Calendar, MapPin, Sparkles, Camera, Utensils, Palette, Mu
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { Skeleton } from "@/component/shared/LoadingSkeleton";
+import { useLocale } from "@/Component/shared/locale-context";
 
 const serviceIcons = { planning: Calendar, "venue-booking": MapPin, makeup: Sparkles, photography: Camera, catering: Utensils, decoration: Palette, entertainment: Music, cakes: CakeSlice, mehendi: Flower2, invitations: Mail, transport: Car, accommodation: Hotel, attire: Shirt };
 
 export default function Services() {
   const router = useRouter();
+  const { t } = useLocale();
   const [showAll, setShowAll] = useState(false);
   const [services, setServices] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -30,9 +32,9 @@ export default function Services() {
     <section className="overflow-hidden bg-[#fbf8f5] px-4 py-16 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-7xl">
         <div className="animate-enter mx-auto mb-12 max-w-2xl text-center">
-          <span className="text-sm font-semibold uppercase tracking-wider text-[#a95f65]">Our Services</span>
-          <h2 className="mt-2 text-3xl font-bold text-gray-900 sm:text-4xl">Everything You Need, All in One Place</h2>
-          <p className="mt-3 text-gray-500">Choose a service below to see details and available packages.</p>
+          <span className="text-sm font-semibold uppercase tracking-wider text-[#a95f65]">{t("Our Services")}</span>
+          <h2 className="mt-2 text-3xl font-bold text-gray-900 sm:text-4xl">{t("Everything You Need, All in One Place")}</h2>
+          <p className="mt-3 text-gray-500">{t("Choose a service below to see details and available packages.")}</p>
         </div>
 
         {loading ? <div aria-busy="true" className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">{[0, 1, 2, 3].map((item) => <div key={item} className="rounded-2xl border border-[#eee5df] bg-white p-3"><Skeleton className="h-44 rounded-xl" /><Skeleton className="mt-4 h-4 w-3/4" /><Skeleton className="mt-3 h-10 w-full" /></div>)}</div> : <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
@@ -51,7 +53,7 @@ export default function Services() {
             );
           })}
         </div>}
-        {services.length > 8 && <div className="mt-9 flex justify-center"><button type="button" onClick={() => setShowAll((current) => !current)} className="rounded-full border border-[#ddc9c2] bg-white px-6 py-3 text-sm font-semibold text-[#88555a] transition hover:border-[#a95f65] hover:bg-[#fffaf8]">{showAll ? "Show fewer services" : `Explore all ${services.length} services`}</button></div>}
+        {services.length > 8 && <div className="mt-9 flex justify-center"><button type="button" onClick={() => setShowAll((current) => !current)} className="rounded-full border border-[#ddc9c2] bg-white px-6 py-3 text-sm font-semibold text-[#88555a] transition hover:border-[#a95f65] hover:bg-[#fffaf8]">{showAll ? t("Show fewer services") : `${t("Explore all")} ${services.length} ${t("services")}`}</button></div>}
       </div>
     </section>
   );

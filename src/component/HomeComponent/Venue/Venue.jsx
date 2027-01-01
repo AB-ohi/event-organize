@@ -5,9 +5,11 @@ import { MapPin, ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { Skeleton } from "@/component/shared/LoadingSkeleton";
+import { useLocale } from "@/Component/shared/locale-context";
 
 export default function Venue() {
   const router = useRouter();
+  const { t } = useLocale();
   const [venues, setVenues] = useState([]);
   const [loading, setLoading] = useState(true);
 
@@ -25,9 +27,9 @@ export default function Venue() {
     <section className="overflow-hidden bg-white px-4 py-16 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-7xl">
         <div className="animate-enter mx-auto mb-12 max-w-2xl text-center">
-          <span className="text-sm font-semibold uppercase tracking-wider text-[#a95f65]">Our Venues</span>
-          <h2 className="mt-2 text-3xl font-bold text-gray-900 sm:text-4xl">Find the Perfect Place for Your Big Day</h2>
-          <p className="mt-3 text-gray-500">Explore handpicked indoor and outdoor venues for your guest list.</p>
+          <span className="text-sm font-semibold uppercase tracking-wider text-[#a95f65]">{t("Our Venues")}</span>
+          <h2 className="mt-2 text-3xl font-bold text-gray-900 sm:text-4xl">{t("Find the Perfect Place for Your Big Day")}</h2>
+          <p className="mt-3 text-gray-500">{t("Explore handpicked indoor and outdoor venues for your guest list.")}</p>
         </div>
         {loading ? <div aria-busy="true" className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">{[0, 1, 2].map((item) => <div key={item} className="overflow-hidden rounded-2xl border border-[#eee5df] bg-white p-3"><Skeleton className="h-48 rounded-xl" /><Skeleton className="mt-4 h-4 w-2/3" /><Skeleton className="mt-3 h-3 w-1/2" /><Skeleton className="mt-3 h-12 w-full" /></div>)}</div> : <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {venues.map((venue) => (

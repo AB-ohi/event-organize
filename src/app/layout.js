@@ -1,4 +1,5 @@
 import "./globals.css";
+import { LocaleProvider } from "@/Component/shared/LocaleProvider";
 
 export const metadata = {
   title: "Wish | Plan a Wedding That Feels Like You",
@@ -10,12 +11,9 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en" className="h-full antialiased">
-      <body
-  className="min-h-full flex flex-col font-sans"
-  suppressHydrationWarning
->
-  {children}
-</body>
+      <body className="min-h-full flex flex-col font-sans" suppressHydrationWarning>
+        <LocaleProvider>{children}</LocaleProvider>
+      </body>
     </html>
   );
 }

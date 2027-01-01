@@ -5,6 +5,7 @@ import { ArrowUpRight, ArrowLeft, Sparkles, SlidersHorizontal } from "lucide-rea
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { Skeleton } from "@/component/shared/LoadingSkeleton";
+import { useLocale } from "@/Component/shared/locale-context";
 
 const amountFromPrice = (dress) => dress.priceAmount;
 const money = (amount) => `৳${amount.toLocaleString("en-BD")}`;
@@ -16,6 +17,7 @@ const dressCategories = [
 
 export default function Dresses() {
   const router = useRouter();
+  const { t } = useLocale();
   const [dresses, setDresses] = useState([]);
   const [loading, setLoading] = useState(true);
   const [selectedCategory, setSelectedCategory] = useState(null);
@@ -62,17 +64,17 @@ export default function Dresses() {
         <div className="relative mb-10 overflow-hidden rounded-[1.8rem] bg-[#382b29] px-6 py-8 text-white sm:px-10 sm:py-10 lg:px-12">
           <div className="pointer-events-none absolute -right-20 -top-28 h-72 w-72 rounded-full bg-[#a95f65]/40 blur-3xl" />
           <div className="relative max-w-3xl">
-            <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/[.07] px-3.5 py-2 text-[10px] font-bold uppercase tracking-[.2em] text-[#f1c9c1]"><Sparkles size={13} /> A Wish special product</span>
-            <p className="mt-5 text-xs font-semibold uppercase tracking-[.22em] text-white/55">Wish Signature Collection</p>
-            <h2 className="mt-2 font-serif text-4xl leading-tight tracking-[-.035em] sm:text-5xl">A look that feels like <span className="italic text-[#e7b7b3]">your story.</span></h2>
-            <p className="mt-3 max-w-2xl text-sm leading-6 text-white/70 sm:text-base">A considered edit of wedding looks for the moments you’ll remember. Explore the pieces, find your color and add a favorite to your wedding plan.</p>
-            <div className="mt-5 flex flex-wrap gap-2 text-[10px] font-semibold uppercase tracking-[.13em] text-white/70"><span className="rounded-full bg-white/10 px-3 py-1.5">Curated looks</span><span className="rounded-full bg-white/10 px-3 py-1.5">Bride + groom</span><span className="rounded-full bg-white/10 px-3 py-1.5">Rental estimates</span></div>
+            <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/[.07] px-3.5 py-2 text-[10px] font-bold uppercase tracking-[.2em] text-[#f1c9c1]"><Sparkles size={13} /> {t("A Wish special product")}</span>
+            <p className="mt-5 text-xs font-semibold uppercase tracking-[.22em] text-white/55">{t("Wish Signature Collection")}</p>
+            <h2 className="mt-2 font-serif text-4xl leading-tight tracking-[-.035em] sm:text-5xl">{t("A look that feels like")} <span className="italic text-[#e7b7b3]">{t("your story.")}</span></h2>
+            <p className="mt-3 max-w-2xl text-sm leading-6 text-white/70 sm:text-base">{t("A considered edit of wedding looks for the moments you’ll remember. Explore the pieces, find your color and add a favorite to your wedding plan.")}</p>
+            <div className="mt-5 flex flex-wrap gap-2 text-[10px] font-semibold uppercase tracking-[.13em] text-white/70"><span className="rounded-full bg-white/10 px-3 py-1.5">{t("Curated looks")}</span><span className="rounded-full bg-white/10 px-3 py-1.5">{t("Bride + groom")}</span><span className="rounded-full bg-white/10 px-3 py-1.5">{t("Rental estimates")}</span></div>
           </div>
         </div>
 
         {!selected ? (
           <div>
-            <div className="mb-5 flex items-end justify-between gap-4"><div><p className="text-xs font-bold uppercase tracking-[.18em] text-[#a95f65]">Choose your edit</p><h3 className="mt-1 font-serif text-2xl text-[#342725]">Explore the collection</h3></div><span className="hidden text-xs text-[#938780] sm:block">A small, handpicked selection</span></div>
+            <div className="mb-5 flex items-end justify-between gap-4"><div><p className="text-xs font-bold uppercase tracking-[.18em] text-[#a95f65]">{t("Choose your edit")}</p><h3 className="mt-1 font-serif text-2xl text-[#342725]">{t("Explore the collection")}</h3></div><span className="hidden text-xs text-[#938780] sm:block">{t("A small, handpicked selection")}</span></div>
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
               {dressCategories.map((category) => (
                 <button key={category.id} type="button" onClick={() => openCategory(category.id)} className="group relative h-72 overflow-hidden rounded-[1.4rem] border border-[#eee5df] bg-[#ead9cd] text-left shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-xl sm:h-80">
