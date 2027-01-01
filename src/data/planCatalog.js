@@ -1,6 +1,3 @@
-import { venues } from "@/data/Venues";
-import { dresses } from "@/data/dresses";
-
 export const planCategories = [
   { id: "venue", label: "Venues", share: 0.38 },
   { id: "food", label: "Food & catering", share: 0.27 },
@@ -11,34 +8,7 @@ export const planCategories = [
   { id: "extras", label: "More essentials", share: 0.05 },
 ];
 
-const venuePrices = {
-  "grand-ballroom": 150000,
-  "garden-paradise": 90000,
-  "rooftop-terrace": 60000,
-};
-
-export const planItems = [
-  ...venues.map((venue) => ({
-    id: `venue-${venue.slug}`,
-    category: "venue",
-    name: venue.name,
-    description: `${venue.type} · ${venue.location} · ${venue.amenities.slice(0, 3).join(", ")}`,
-    price: venuePrices[venue.slug],
-    image: venue.img,
-    maxGuests: venue.slug === "grand-ballroom" ? 500 : venue.slug === "garden-paradise" ? 300 : 150,
-    minGuests: venue.slug === "grand-ballroom" ? 100 : venue.slug === "garden-paradise" ? 50 : 20,
-  })),
-  ...dresses.map((dress) => ({
-    id: `dress-${dress.slug}`,
-    category: "outfits",
-    choiceGroup: `dress-${dress.slug}`,
-    recommendable: false,
-    name: dress.name,
-    description: `${dress.category === "female" ? "Bride" : "Groom"} · one-day rental estimate · ${dress.fabric}`,
-    price: dress.priceAmount,
-    perDay: dress.pricePeriod === "day",
-    image: dress.img,
-  })),
+const fixedPlanItems = [
   { id: "venue-basic-package", category: "venue", choiceGroup: "venue", name: "Small venue package", description: "A half-day venue booking for an intimate celebration.", price: 50000, maxGuests: 100 },
   { id: "venue-standard-package", category: "venue", choiceGroup: "venue", name: "Medium venue package", description: "A full-day venue booking with parking for a mid-size guest list.", price: 120000, maxGuests: 300 },
   { id: "venue-premium-package", category: "venue", choiceGroup: "venue", name: "Grand venue package", description: "A full-day large venue booking with parking and generator backup.", price: 250000, maxGuests: 500 },
@@ -88,14 +58,48 @@ export const planItems = [
   { id: "attire-couple", category: "outfits", choiceGroup: "attire", name: "Couple outfit & jewelry", description: "Coordinated rental allowances for the couple.", price: 80000 },
 ];
 
+const amountFromPrice = (value) => Number(String(value ?? "").replace(/[^\d.]/g, "")) || 0;
+
+export function buildPlanItems(catalogItems = []) {
+  const venues = catalogItems.filter((item) => item.type === "venue");
+  const dresses = catalogItems.filter((item) => item.type === "dress");
+  const venueItems = venues.map((venue) => {
+    const capacity = String(venue.details?.capacity || "").match(/\d+/g)?.map(Number) || [];
+    return {
+      id: `venue-${venue.slug}`,
+      category: "venue",
+      name: venue.name,
+      description: `${venue.details?.venueType || "Venue"} · ${venue.details?.location || ""} · ${(venue.details?.amenities || []).slice(0, 3).join(", ")}`,
+      price: amountFromPrice(venue.details?.price),
+      image: venue.imageUrl,
+      maxGuests: capacity.at(-1) || 500,
+      minGuests: capacity[0] || 20,
+    };
+  });
+  const dressItems = dresses.map((dress) => ({
+    id: `dress-${dress.slug}`,
+    category: "outfits",
+    choiceGroup: `dress-${dress.slug}`,
+    recommendable: false,
+    name: dress.name,
+    description: `${dress.details?.collection === "female" ? "Bride" : "Groom"} · one-day rental estimate · ${dress.details?.fabric || ""}`,
+    price: Number(dress.details?.priceAmount) || 0,
+    perDay: dress.details?.pricePeriod === "day",
+    image: dress.imageUrl,
+  }));
+  return [...venueItems, ...dressItems, ...fixedPlanItems];
+}
+
+export const planItems = buildPlanItems();
+
 export function getItemPrice(item, guests) {
   if (item.perTwoGuests) return Math.ceil(guests / 2) * item.price;
   return item.perGuest ? item.price * guests : item.price;
 }
 
-export function getRecommendations(budget, guests) {
+export function getRecommendations(budget, guests, items = planItems) {
   return planCategories.flatMap((category) => {
-    const candidates = planItems
+    const candidates = items
       .filter((item) => item.category === category.id)
       .filter((item) => item.recommendable !== false)
       .filter((item) => item.category !== "venue" || item.maxGuests >= guests)

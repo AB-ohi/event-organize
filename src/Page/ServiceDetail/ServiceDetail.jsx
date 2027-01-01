@@ -1,10 +1,21 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, Check, CircleCheck, Clock3 } from "lucide-react";
-import { services } from "@/data/services";
+import { ArrowLeft, ArrowRight, Check, CircleCheck, Clock3, Calendar, MapPin, Sparkles, Camera, Utensils, Palette, Music, CakeSlice, Flower2, Mail, Car, Hotel, Shirt } from "lucide-react";
+import { Skeleton } from "@/component/shared/LoadingSkeleton";
+
+const serviceIcons = { planning: Calendar, "venue-booking": MapPin, makeup: Sparkles, photography: Camera, catering: Utensils, decoration: Palette, entertainment: Music, cakes: CakeSlice, mehendi: Flower2, invitations: Mail, transport: Car, accommodation: Hotel, attire: Shirt };
+const packageIdsByService = {
+  "wedding-cakes-sweets": ["classic", "signature"],
+  "mehendi-artist": ["bridal", "party"],
+  "digital-invitations-rsvp": ["invite", "rsvp"],
+  "guest-transport": ["shuttle", "coordinated"],
+  "guest-accommodation": ["room-plan", "room-coordination"],
+  "guest-stay-accommodation": ["room-plan", "room-coordination"],
+  "attire-jewelry-rental": ["single-look", "couple-look"],
+};
 
 const packagePlanIds = {
   "wedding-planning": { basic: "planning-basic", standard: "planning-standard", premium: "planning-premium" },
@@ -14,16 +25,51 @@ const packagePlanIds = {
   catering: { basic: "food-basic-package", standard: "food-standard-package", premium: "food-premium-package" },
   "decoration-design": { basic: "decor-basic-package", standard: "decor-standard-package", premium: "decor-premium-package" },
   entertainment: { basic: "entertainment-basic-package", standard: "entertainment-standard-package", premium: "entertainment-premium-package" },
+  "wedding-cakes-sweets": { classic: "wedding-cake", signature: "wedding-dessert-table" },
+  "mehendi-artist": { bridal: "mehendi-bridal", party: "mehendi-party" },
+  "digital-invitations-rsvp": { invite: "invite-basic", rsvp: "invite-rsvp" },
+  "guest-transport": { shuttle: "transport", coordinated: "transport-coordinated" },
+  "guest-accommodation": { "room-plan": "stay-room-plan", "room-coordination": "stay-coordination" },
+  "guest-stay-accommodation": { "room-plan": "stay-room-plan", "room-coordination": "stay-coordination" },
+  "attire-jewelry-rental": { "single-look": "attire-rental", "couple-look": "attire-couple" },
 };
 
 export default function ServiceDetail({ slug }) {
-  const service = useMemo(() => services.find((item) => item.slug === slug), [slug]);
+  const [catalogState, setCatalogState] = useState({ slug: null, service: null, loaded: false });
+  const loading = catalogState.slug !== slug || !catalogState.loaded;
+  const service = loading ? null : catalogState.service;
   const [selectedPackageId, setSelectedPackageId] = useState("");
+
+  useEffect(() => {
+    let active = true;
+    fetch("/api/catalog?type=service", { cache: "no-store" })
+      .then((response) => response.ok ? response.json() : Promise.reject())
+      .then((data) => {
+        if (!active) return;
+        const item = data.items?.find((candidate) => candidate.slug === slug);
+        const nextService = item ? {
+          ...item,
+          longDesc: item.details?.longDescription || item.description,
+          img: item.imageUrl,
+          icon: serviceIcons[item.details?.serviceType] || Sparkles,
+          packages: (item.details?.packages || []).map((pkg, index) => ({
+            ...pkg,
+            id: packageIdsByService[item.slug]?.[index] || ["basic", "standard", "premium"][index] || `package-${index + 1}`,
+          })),
+        } : null;
+        setCatalogState({ slug, service: nextService, loaded: true });
+      })
+      .catch(() => { if (active) setCatalogState({ slug, service: null, loaded: true }); });
+    return () => { active = false; };
+  }, [slug]);
+
   const selectedPackage = service?.packages.find((item) => item.id === selectedPackageId);
   const planItemId = selectedPackage?.planItemId ?? packagePlanIds[slug]?.[selectedPackageId];
   const planHref = planItemId
     ? `/explore-plan?${new URLSearchParams({ budget: "800000", guests: "250", selected: planItemId }).toString()}`
     : "/explore-plan?budget=800000&guests=250";
+
+  if (loading) return <main aria-busy="true" className="mx-auto max-w-6xl px-4 pb-20 pt-12 sm:px-7"><Skeleton className="h-9 w-32 rounded-full" /><div className="mt-10 grid gap-8 lg:grid-cols-2"><div><Skeleton className="h-8 w-40" /><Skeleton className="mt-5 h-12 w-full" /><Skeleton className="mt-3 h-4 w-5/6" /><Skeleton className="mt-2 h-4 w-2/3" /></div><Skeleton className="h-[320px] rounded-[1.6rem] sm:h-[430px]" /></div><Skeleton className="mt-14 h-8 w-64" /><div className="mt-5 grid gap-4 md:grid-cols-3">{[0, 1, 2].map((item) => <Skeleton key={item} className="h-56 rounded-2xl" />)}</div></main>;
 
   if (!service) {
     return <main className="min-h-[65vh] bg-[#fbf8f5] px-5 pb-20 pt-32 text-center"><p className="text-xs font-bold uppercase tracking-[.2em] text-[#a95f65]">Service not found</p><h1 className="mt-3 font-serif text-4xl text-[#342725]">Let’s find another way to help.</h1><Link href="/#services" className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#a95f65] px-5 py-3 text-sm font-semibold text-white"><ArrowLeft size={16} /> Browse services</Link></main>;
@@ -44,7 +90,7 @@ export default function ServiceDetail({ slug }) {
             <a href="#packages" className="mt-8 inline-flex items-center gap-2 rounded-full bg-[#a95f65] px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-[#914e55]">Explore packages <ArrowRight size={16} /></a>
           </div>
           <div className="relative h-[320px] overflow-hidden rounded-[1.6rem] bg-[#ead9cd] shadow-xl sm:h-[430px]">
-            <Image src={service.img} alt={service.name} fill priority sizes="(max-width: 768px) 100vw, 50vw" className="object-cover" />
+            <Image unoptimized src={service.img} alt={service.name} fill priority sizes="(max-width: 768px) 100vw, 50vw" className="object-cover" />
             <div className="absolute inset-0 bg-gradient-to-t from-[#261a19]/45 via-transparent to-transparent" />
             <p className="absolute bottom-6 left-6 right-6 font-serif text-2xl italic text-white sm:bottom-8 sm:left-8">A lovely detail in your story.</p>
           </div>

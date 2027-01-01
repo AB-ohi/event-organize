@@ -27,7 +27,7 @@ export default function Header() {
             <Link href="#planner" className="inline-flex items-center justify-center gap-2 rounded-full bg-[#a95f65] px-7 py-3.5 text-sm font-semibold text-white shadow-[0_12px_25px_-12px_#a95f65] transition hover:-translate-y-0.5 hover:bg-[#914e55]">
               Start your wedding plan <ArrowRight size={17} />
             </Link>
-            <Link href="#services" className="inline-flex items-center justify-center rounded-full border border-[#dfcfca] bg-white/70 px-7 py-3.5 text-sm font-semibold text-[#514541] transition hover:border-[#bd7779] hover:text-[#a95f65]">
+            <Link href="#services" className="inline-flex items-center justify-center rounded-full border border-[#dfcfca] bg-[#f8efeb] px-7 py-3.5 text-sm font-semibold text-[#514541] transition hover:border-[#bd7779] hover:text-[#a95f65]">
               Explore services
             </Link>
           </div>

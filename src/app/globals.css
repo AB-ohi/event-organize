@@ -3,6 +3,8 @@
 :root {
   --background: #fbf8f5;
   --foreground: #342725;
+  --font-geist-sans: Arial, Helvetica, sans-serif;
+  --font-geist-mono: "Courier New", monospace;
 }
 
 @theme inline {

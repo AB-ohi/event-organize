@@ -1,21 +1,53 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { dressCategories, dresses } from "@/data/dresses";
+import { useEffect, useMemo, useState } from "react";
 import { ArrowUpRight, ArrowLeft, Sparkles, SlidersHorizontal } from "lucide-react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
+import { Skeleton } from "@/component/shared/LoadingSkeleton";
 
 const amountFromPrice = (dress) => dress.priceAmount;
 const money = (amount) => `৳${amount.toLocaleString("en-BD")}`;
 
+const dressCategories = [
+  { id: "female", title: "Bride Collection", subtitle: "For Her", img: "/home/dresses/bride-cover.png" },
+  { id: "male", title: "Groom Collection", subtitle: "For Him", img: "/home/dresses/groom-cover.png" },
+];
+
 export default function Dresses() {
   const router = useRouter();
+  const [dresses, setDresses] = useState([]);
+  const [loading, setLoading] = useState(true);
   const [selectedCategory, setSelectedCategory] = useState(null);
   const [selectedColor, setSelectedColor] = useState("All colors");
   const [maxPrice, setMaxPrice] = useState(15000);
   const selected = dressCategories.find((category) => category.id === selectedCategory);
-  const categoryDresses = useMemo(() => dresses.filter((dress) => dress.category === selectedCategory), [selectedCategory]);
+
+  useEffect(() => {
+    let active = true;
+    fetch("/api/catalog?type=dress", { cache: "no-store" })
+      .then((response) => response.ok ? response.json() : Promise.reject())
+      .then((data) => {
+        if (!active) return;
+        setDresses((data.items || []).map((item) => ({
+          id: item._id,
+          slug: item.slug,
+          name: item.name,
+          desc: item.description,
+          img: item.imageUrl,
+          category: item.details?.collection,
+          colors: item.details?.colors || [],
+          fabric: item.details?.fabric || "",
+          priceAmount: item.details?.priceAmount || 0,
+          pricePeriod: item.details?.pricePeriod || "day",
+          price: `${money(item.details?.priceAmount || 0)} / ${item.details?.pricePeriod || "day"}`,
+        })));
+      })
+      .catch(() => { if (active) setDresses([]); })
+      .finally(() => { if (active) setLoading(false); });
+    return () => { active = false; };
+  }, []);
+  const categoryDresses = useMemo(() => dresses.filter((dress) => dress.category === selectedCategory), [dresses, selectedCategory]);
   const colors = useMemo(() => ["All colors", ...new Set(categoryDresses.flatMap((dress) => dress.colors))], [categoryDresses]);
   const filteredDresses = categoryDresses.filter((dress) => amountFromPrice(dress) <= maxPrice && (selectedColor === "All colors" || dress.colors.includes(selectedColor)));
 
@@ -61,10 +93,10 @@ export default function Dresses() {
               <label className="block min-w-48"><span className="flex items-center justify-between text-xs font-semibold text-[#514541]"><span>Max rental estimate</span><span className="text-[#a95f65]">{money(maxPrice)} / day</span></span><input aria-label="Maximum rental price per day" type="range" min="7000" max="15000" step="1000" value={maxPrice} onChange={(event) => setMaxPrice(Number(event.target.value))} className="mt-3 h-2 w-full cursor-pointer accent-[#a95f65]" /><span className="mt-1 flex justify-between text-[10px] text-[#9a8d86]"><span>৳7,000</span><span>৳15,000</span></span></label>
             </div>
             <div className="mb-3 flex items-center justify-between gap-3"><p className="text-xs text-[#938780]">{filteredDresses.length} signature {filteredDresses.length === 1 ? "piece" : "pieces"}</p>{(selectedColor !== "All colors" || maxPrice !== 15000) && <button type="button" onClick={() => { setSelectedColor("All colors"); setMaxPrice(15000); }} className="text-xs font-semibold text-[#a95f65] hover:underline">Clear filters</button>}</div>
-            {filteredDresses.length ? <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+            {loading ? <div aria-busy="true" className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">{[0, 1, 2, 3].map((item) => <div key={item} className="rounded-2xl border border-[#eee5df] bg-white p-2"><Skeleton className="aspect-3/4" /><Skeleton className="mt-3 h-4 w-3/4" /><Skeleton className="mt-2 h-3 w-1/2" /></div>)}</div> : filteredDresses.length ? <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
               {filteredDresses.map((dress) => (
                 <button key={dress.id} type="button" onClick={() => router.push(`/dresses/${dress.slug}`)} className="group relative flex flex-col overflow-hidden rounded-2xl border border-[#eee5df] bg-white text-left shadow-sm transition duration-200 hover:-translate-y-1 hover:border-[#bd7779] hover:shadow-lg hover:shadow-[#ead9cd]/50">
-                  <div className="relative aspect-3/4 w-full overflow-hidden bg-[#f5e9e3]"><Image src={dress.img} alt={dress.name} fill sizes="(max-width: 768px) 50vw, 25vw" className="object-cover transition-transform duration-300 group-hover:scale-[1.04]" /><span className="absolute left-2 top-2 rounded-full border border-white/60 bg-[#382b29]/55 px-2 py-1 text-[8px] font-bold uppercase tracking-[.15em] text-white backdrop-blur sm:left-3 sm:top-3 sm:px-2.5 sm:text-[9px]">Wish signature</span></div>
+                  <div className="relative aspect-3/4 w-full overflow-hidden bg-[#f5e9e3]"><Image unoptimized src={dress.img} alt={dress.name} fill sizes="(max-width: 768px) 50vw, 25vw" className="object-cover transition-transform duration-300 group-hover:scale-[1.04]" /><span className="absolute left-2 top-2 rounded-full border border-white/60 bg-[#382b29]/55 px-2 py-1 text-[8px] font-bold uppercase tracking-[.15em] text-white backdrop-blur sm:left-3 sm:top-3 sm:px-2.5 sm:text-[9px]">Wish signature</span></div>
                   <div className="flex flex-1 flex-col gap-1 p-3 sm:p-4"><div className="flex items-start justify-between gap-2"><h4 className="text-sm font-semibold text-[#342725] transition-colors group-hover:text-[#a95f65]">{dress.name}</h4><ArrowUpRight size={15} className="mt-0.5 shrink-0 text-gray-300 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#a95f65]" /></div><p className="text-[10px] text-[#84766e] sm:text-xs">{dress.colors.join(" · ")}</p><p className="mt-1 text-xs font-bold text-[#a95f65] sm:text-sm">{dress.price}</p><span className="mt-1 text-[9px] font-semibold uppercase tracking-wide text-[#998a82]">View details · add to plan</span></div>
                 </button>
               ))}

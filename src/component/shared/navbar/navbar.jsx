@@ -21,8 +21,9 @@ export default function Navbar() {
   useEffect(() => {
     const savedTheme = window.localStorage.getItem("wish-theme");
     const nextIsDark = savedTheme === "dark";
-    setIsDark(nextIsDark);
     document.documentElement.dataset.theme = nextIsDark ? "dark" : "light";
+    const frame = window.requestAnimationFrame(() => setIsDark(nextIsDark));
+    return () => window.cancelAnimationFrame(frame);
   }, []);
 
   const toggleTheme = () => {
@@ -41,7 +42,7 @@ export default function Navbar() {
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-6">
-      <nav className="mx-auto flex max-w-7xl items-center justify-between rounded-2xl border border-white/70 bg-[#fffdfa]/90 px-4 py-2.5 shadow-[0_8px_30px_-20px_rgba(52,39,37,.35)] backdrop-blur-xl sm:px-6">
+      <nav className="mx-auto flex max-w-7xl items-center justify-between rounded-2xl border border-white/70 bg-[#fbf8f5] px-4 py-2.5 shadow-[0_8px_30px_-20px_rgba(52,39,37,.35)] backdrop-blur-xl sm:px-6">
         <button type="button" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} aria-label="Back to top" className="flex items-center gap-2.5">
           <Image className="h-10 w-10 rounded-xl object-cover" src={logo} alt="Wish wedding planner" priority />
           <span className="font-serif text-xl font-semibold tracking-wide text-[#342725]">wish<span className="text-[#bd7779]">.</span></span>

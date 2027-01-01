@@ -1,11 +1,22 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, Palette, Shirt, Sparkles } from "lucide-react";
-import { dresses } from "@/data/dresses";
+import { getCatalogItem } from "@/lib/catalog-server";
 
 export default async function DressPage({ params }) {
   const { slug } = await params;
-  const dress = dresses.find((item) => item.slug === slug);
+  const record = await getCatalogItem("dress", slug);
+  const dress = record ? {
+    ...record,
+    img: record.imageUrl,
+    category: record.details?.collection,
+    colors: record.details?.colors || [],
+    priceAmount: record.details?.priceAmount || 0,
+    pricePeriod: record.details?.pricePeriod || "day",
+    fabric: record.details?.fabric || "",
+    desc: record.description,
+    price: `৳${(record.details?.priceAmount || 0).toLocaleString("en-BD")} / ${record.details?.pricePeriod || "day"}`,
+  } : null;
 
   if (!dress) return <main className="mx-auto max-w-4xl px-4 py-32 text-center text-gray-500">We couldn’t find that outfit. <Link className="text-[#a95f65] underline" href="/#dresses">Browse the collection</Link></main>;
 
@@ -13,7 +24,7 @@ export default async function DressPage({ params }) {
     <main className="mx-auto max-w-5xl px-4 py-16 sm:px-6">
       <Link href="/#dresses" className="group mb-8 inline-flex items-center gap-2 rounded-full bg-[#a95f65] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#914e55]"><ArrowLeft size={15} className="transition-transform group-hover:-translate-x-0.5" /> Back to collection</Link>
       <div className="grid gap-10 lg:grid-cols-2">
-        <div className="animate-enter relative aspect-3/4 w-full overflow-hidden rounded-2xl bg-[#f5e9e3]"><Image src={dress.img} alt={dress.name} fill priority sizes="(max-width: 768px) 100vw, 50vw" className="object-cover" /><span className="absolute left-4 top-4 rounded-full bg-white/90 px-4 py-1.5 text-xs font-semibold text-[#a95f65]">{dress.category === "female" ? "Bride" : "Groom"}</span></div>
+        <div className="animate-enter relative aspect-3/4 w-full overflow-hidden rounded-2xl bg-[#f5e9e3]"><Image unoptimized src={dress.img} alt={dress.name} fill priority sizes="(max-width: 768px) 100vw, 50vw" className="object-cover" /><span className="absolute left-4 top-4 rounded-full bg-white/90 px-4 py-1.5 text-xs font-semibold text-[#a95f65]">{dress.category === "female" ? "Bride" : "Groom"}</span></div>
         <div className="flex flex-col">
           <span className="inline-flex w-fit items-center gap-2 rounded-full border border-[#eadbd4] bg-white px-3.5 py-2 text-[10px] font-bold uppercase tracking-[.17em] text-[#a95f65]"><Sparkles size={13} /> Wish Signature Collection</span>
           <h1 className="mt-5 font-serif text-3xl text-[#342725] sm:text-4xl">{dress.name}</h1>

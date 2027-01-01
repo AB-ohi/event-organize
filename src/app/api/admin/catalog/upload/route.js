@@ -35,8 +35,7 @@ export async function POST(request) {
     });
     const data = await response.json().catch(() => ({ error: { message: "Wish API returned an unreadable response." } }));
     if (!response.ok) return NextResponse.json(data, { status: response.status });
-    const filename = data.imageUrl?.split("/").pop();
-    return NextResponse.json({ ...data, imageUrl: filename ? `/api/admin/catalog/uploads/${encodeURIComponent(filename)}` : data.imageUrl }, { headers: { "Cache-Control": "no-store" } });
+    return NextResponse.json(data, { headers: { "Cache-Control": "no-store" } });
   } catch {
     return NextResponse.json({ error: { code: "API_UNAVAILABLE", message: "Could not connect to the Wish API." } }, { status: 502 });
   }

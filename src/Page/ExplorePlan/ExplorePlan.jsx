@@ -3,14 +3,18 @@
 import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, Check, Circle, Heart, Plus, Share2, Users, Wallet, X, AlertTriangle, Sparkles, ClipboardList, ChevronUp } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, Circle, Heart, Plus, Share2, Users, Wallet, X, AlertTriangle, Sparkles, ClipboardList, ChevronUp, CalendarDays } from "lucide-react";
 import { getItemPrice, getRecommendations, planCategories, planItems } from "@/data/planCatalog";
+import { useRouter } from "next/navigation";
 
 const formatMoney = (amount) => `৳${Math.round(amount).toLocaleString("en-BD")}`;
 const checklist = ["Choose your wedding date", "Set a comfortable budget", "Make your guest list", "Find your venue"];
 
 export default function ExplorePlan({ initialBudget, initialGuests, initialDate, initialDone, initialSelected }) {
+  const router = useRouter();
   const [selectedCategory, setSelectedCategory] = useState("all");
+  const [weddingDate, setWeddingDate] = useState(initialDate || "");
+  const [dateError, setDateError] = useState("");
   const [selectedIds, setSelectedIds] = useState(() => initialSelected.split(",").filter((id) => planItems.some((item) => item.id === id)));
   const [isSummaryOpen, setIsSummaryOpen] = useState(false);
   const [shareMessage, setShareMessage] = useState("");
@@ -22,17 +26,18 @@ export default function ExplorePlan({ initialBudget, initialGuests, initialDate,
   const remaining = initialBudget - total;
   const visibleCategories = planCategories.filter((category) => selectedCategory === "all" || category.id === selectedCategory);
   const overviewParams = new URLSearchParams({ budget: String(initialBudget), guests: String(initialGuests), done: done.map((value) => value ? "1" : "0").join(""), selected: selectedIds.join(",") });
-  if (initialDate) overviewParams.set("date", initialDate);
+  if (weddingDate) overviewParams.set("date", weddingDate);
   const overviewHref = `/plan-overview?${overviewParams.toString()}`;
 
   useEffect(() => {
-    if (selectedIds.length === 0) setIsSummaryOpen(false);
     const url = new URL(window.location.href);
     if (selectedIds.length) url.searchParams.set("selected", selectedIds.join(","));
     else url.searchParams.delete("selected");
     url.searchParams.set("done", done.map((value) => value ? "1" : "0").join(""));
+    if (weddingDate) url.searchParams.set("date", weddingDate);
+    else url.searchParams.delete("date");
     window.history.replaceState(null, "", url);
-  }, [selectedIds, done]);
+  }, [selectedIds, done, weddingDate]);
 
   const toggleItem = (id) => setSelectedIds((current) => {
     if (current.includes(id)) return current.filter((itemId) => itemId !== id);
@@ -51,7 +56,7 @@ export default function ExplorePlan({ initialBudget, initialGuests, initialDate,
     url.searchParams.set("budget", String(initialBudget));
     url.searchParams.set("guests", String(initialGuests));
     url.searchParams.set("done", done.map((value) => value ? "1" : "0").join(""));
-    if (initialDate) url.searchParams.set("date", initialDate);
+    if (weddingDate) url.searchParams.set("date", weddingDate);
     if (selectedIds.length) url.searchParams.set("selected", selectedIds.join(","));
     else url.searchParams.delete("selected");
     try {
@@ -68,6 +73,25 @@ export default function ExplorePlan({ initialBudget, initialGuests, initialDate,
     }
   };
 
+  const openOverview = () => {
+    if (!weddingDate) {
+      setDateError("Choose your wedding date before opening the overview.");
+      document.getElementById("explore-wedding-date")?.focus();
+      document.getElementById("explore-wedding-date")?.scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+    const now = new Date();
+    const today = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+    if (weddingDate < today) {
+      setDateError("Choose today or a future wedding date.");
+      document.getElementById("explore-wedding-date")?.focus();
+      document.getElementById("explore-wedding-date")?.scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+    setDateError("");
+    router.push(overviewHref);
+  };
+
   return (
     <main className="min-h-screen bg-[#fbf8f5] px-4 pb-28 pt-4 sm:px-7 sm:pt-10 lg:px-10 lg:pb-20">
       <div className="mx-auto max-w-7xl">
@@ -76,15 +100,26 @@ export default function ExplorePlan({ initialBudget, initialGuests, initialDate,
           <div><p className="text-xs font-bold uppercase tracking-[.2em] text-[#a95f65]">Your wedding, thoughtfully planned</p><h1 className="mt-2 font-serif text-4xl tracking-[-.035em] text-[#342725] sm:text-5xl">Explore your plan</h1><p className="mt-3 max-w-2xl leading-7 text-[#766b66]">We matched venues and wedding essentials to your guest count and budget. Add what feels right; your estimate updates as you go.</p></div>
           <div className="flex flex-wrap gap-3">
             <button type="button" onClick={sharePlan} className="inline-flex w-fit items-center justify-center gap-2 rounded-full border border-[#ddc9c2] bg-white px-5 py-3 text-sm font-semibold text-[#88555a] transition hover:border-[#a95f65] hover:bg-[#fffaf8]"><Share2 size={16} /> Share plan</button>
-            <Link href={overviewHref} className="inline-flex w-fit items-center justify-center gap-2 rounded-full bg-[#a95f65] px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-[#914e55]"><Sparkles size={16} /> Overview your plan <ArrowRight size={15} /></Link>
+            <button type="button" onClick={openOverview} className="inline-flex w-fit items-center justify-center gap-2 rounded-full bg-[#a95f65] px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-[#914e55]"><Sparkles size={16} /> Overview your plan <ArrowRight size={15} /></button>
           </div>
         </div>
         {shareMessage && <p role="status" className="mt-3 text-sm text-[#6e625d]">{shareMessage}</p>}
 
+        <section className="mt-7 rounded-2xl border border-[#eadbd4] bg-white p-4 shadow-sm sm:flex sm:items-center sm:justify-between sm:gap-6 sm:p-5">
+          <div className="flex items-start gap-3">
+            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#f8efeb] text-[#a95f65]"><CalendarDays size={18} /></span>
+            <div><label htmlFor="explore-wedding-date" className="block text-sm font-semibold text-[#514541]">Wedding date <span className="text-[#a95f65]">*</span></label><p className="mt-1 text-xs text-[#91847d]">Choose the date so your plan and service timing are set correctly.</p></div>
+          </div>
+          <div className="mt-4 sm:mt-0 sm:w-64">
+            <input id="explore-wedding-date" type="date" required value={weddingDate} aria-invalid={Boolean(dateError)} aria-describedby={dateError ? "explore-wedding-date-error" : undefined} onChange={(event) => { setWeddingDate(event.target.value); setDateError(""); }} className={`h-11 w-full rounded-xl border bg-white px-3 text-sm text-[#514541] outline-none transition focus:ring-4 focus:ring-[#a95f65]/10 ${dateError ? "border-[#c84b4b] focus:border-[#c84b4b]" : "border-[#e8dcd5] focus:border-[#a95f65]"}`} />
+            {dateError && <p id="explore-wedding-date-error" role="alert" className="mt-2 text-xs font-medium text-[#b74646]">{dateError}</p>}
+          </div>
+        </section>
+
         <div className="mt-8 grid gap-4 sm:grid-cols-3">
           <SummaryTile icon={<Wallet size={18} />} label="Your budget" value={formatMoney(initialBudget)} />
           <SummaryTile icon={<Users size={18} />} label="Guests" value={`${initialGuests} people`} />
-          <SummaryTile icon={<Heart size={18} />} label="Wedding date" value={initialDate ? new Date(`${initialDate}T12:00:00`).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) : "Not set yet"} />
+          <SummaryTile icon={<Heart size={18} />} label="Wedding date" value={weddingDate ? new Date(`${weddingDate}T12:00:00`).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) : "Choose a date above"} />
         </div>
 
         <div className="mt-8 grid items-start gap-7 lg:grid-cols-[1fr_350px]">
@@ -134,7 +169,7 @@ export default function ExplorePlan({ initialBudget, initialGuests, initialDate,
         </button>
       </div>}
 
-      {isSummaryOpen && <div className="fixed inset-0 z-50 flex items-end justify-center bg-[#211916]/45 p-3 backdrop-blur-[2px] sm:items-center" onClick={() => setIsSummaryOpen(false)}>
+      {isSummaryOpen && selectedItems.length > 0 && <div className="fixed inset-0 z-50 flex items-end justify-center bg-[#211916]/45 p-3 backdrop-blur-[2px] sm:items-center" onClick={() => setIsSummaryOpen(false)}>
         <section role="dialog" aria-modal="true" aria-labelledby="mobile-plan-summary-title" onClick={(event) => event.stopPropagation()} className="w-full max-w-lg overflow-hidden rounded-[1.5rem] border border-[#eee5df] bg-white shadow-2xl">
           <div className="flex items-center justify-between border-b border-[#f0e9e4] px-5 py-4"><div><p className="text-[10px] font-bold uppercase tracking-[.17em] text-[#a95f65]">Your selections</p><h2 id="mobile-plan-summary-title" className="mt-1 font-serif text-2xl text-[#342725]">Plan summary</h2></div><button type="button" onClick={() => setIsSummaryOpen(false)} aria-label="Close plan summary" className="rounded-full bg-[#f8efeb] p-2 text-[#8a716b] hover:bg-[#f0e0dc]"><X size={18} /></button></div>
           <div className="max-h-[58dvh] overflow-y-auto px-5 py-4">

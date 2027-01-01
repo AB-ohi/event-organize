@@ -55,10 +55,10 @@ const Contact = () => {
             Get In Touch
           </span>
           <h2 className="mt-2 text-3xl font-bold text-gray-900 sm:text-4xl">
-            Let's Plan Your Special Day
+            Let&apos;s Plan Your Special Day
           </h2>
           <p className="mt-3 text-gray-500">
-            Have a question or ready to book? Reach out and we'll get back to you soon.
+            Have a question or ready to book? Reach out and we&apos;ll get back to you soon.
           </p>
         </div>
 
@@ -187,7 +187,7 @@ const Contact = () => {
 
             {submitted && (
               <p className="text-center text-sm font-medium text-green-600">
-                Thank you! We'll get back to you soon.
+                Thank you! We&apos;ll get back to you soon.
               </p>
             )}
           </form>

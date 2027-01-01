@@ -1,11 +1,11 @@
 "use client";
 
-import { useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowDown, ArrowLeft, ArrowRight, CalendarDays, Check, Circle, Heart, MapPin, Sparkles, Users, Wallet } from "lucide-react";
 import heroImage from "../../../public/home/banner/bannerImg.webp";
-import { getItemPrice, planItems } from "@/data/planCatalog";
+import { buildPlanItems, getItemPrice } from "@/data/planCatalog";
 
 const formatMoney = (amount) => `৳${Math.round(amount).toLocaleString("en-BD")}`;
 
@@ -18,12 +18,23 @@ const chapters = [
 ];
 
 export default function PlanOverview({ budget, guests, date, done, selectedIds }) {
-  const selectedItems = useMemo(() => planItems.filter((item) => selectedIds.includes(item.id)), [selectedIds]);
+  const [catalogItems, setCatalogItems] = useState([]);
+  const planItems = useMemo(() => buildPlanItems(catalogItems), [catalogItems]);
+  const selectedItems = useMemo(() => planItems.filter((item) => selectedIds.includes(item.id)), [planItems, selectedIds]);
   const selectedVenue = selectedItems.find((item) => item.category === "venue");
   const total = selectedItems.reduce((sum, item) => sum + getItemPrice(item, guests), 0);
   const remaining = budget - total;
   const checklistDone = done.split("").filter((value) => value === "1").length;
   const planHref = `/explore-plan?budget=${budget}&guests=${guests}&done=${done}${date ? `&date=${date}` : ""}${selectedIds.length ? `&selected=${encodeURIComponent(selectedIds.join(","))}` : ""}`;
+
+  useEffect(() => {
+    let active = true;
+    fetch("/api/catalog", { cache: "no-store" })
+      .then((response) => response.ok ? response.json() : Promise.reject())
+      .then((data) => { if (active) setCatalogItems(data.items || []); })
+      .catch(() => { if (active) setCatalogItems([]); });
+    return () => { active = false; };
+  }, []);
 
   return (
     <main className="overflow-hidden bg-[#fbf8f5] text-[#342725]">
@@ -46,7 +57,7 @@ export default function PlanOverview({ budget, guests, date, done, selectedIds }
           <div className="animate-enter relative mx-auto w-full max-w-[540px]">
             <div className="absolute -inset-3 rotate-2 rounded-[2rem] bg-[#ead9cd]" />
             <div className="relative h-[410px] overflow-hidden rounded-[1.7rem] shadow-2xl sm:h-[530px]">
-              <Image src={selectedVenue?.image ?? heroImage} alt={selectedVenue ? `${selectedVenue.name} wedding venue` : "Wedding inspiration for your plan"} fill priority sizes="(max-width: 768px) 100vw, 45vw" className="object-cover" />
+              <Image unoptimized src={selectedVenue?.image ?? heroImage} alt={selectedVenue ? `${selectedVenue.name} wedding venue` : "Wedding inspiration for your plan"} fill priority sizes="(max-width: 768px) 100vw, 45vw" className="object-cover" />
               <div className="absolute inset-0 bg-gradient-to-t from-[#261a19]/65 via-transparent to-[#261a19]/5" />
               <div className="absolute left-5 top-5 flex items-center gap-2 rounded-full bg-white/90 px-4 py-2 text-xs font-semibold text-[#57443f] shadow-lg backdrop-blur"><Heart size={14} className="text-[#a95f65]" /> A day that feels like yours</div>
               <div className="absolute inset-x-6 bottom-6 sm:inset-x-8 sm:bottom-8"><p className="text-xs uppercase tracking-[.2em] text-white/75">The celebration you’re shaping</p><h2 className="mt-1 font-serif text-3xl italic text-white sm:text-4xl">Every choice tells your story.</h2>{selectedVenue && <p className="mt-2 text-sm text-white/85">Your venue pick: {selectedVenue.name}</p>}</div>
