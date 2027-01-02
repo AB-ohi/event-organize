@@ -12,7 +12,7 @@ import {
 } from "lucide-react";
 import { Skeleton } from "@/component/shared/LoadingSkeleton";
 
-const STATUSES = ["new", "contacted", "quoted", "booked", "closed"];
+const STATUSES = ["new", "contacted", "quoted", "start", "booked", "closed"];
 const money = (amount = 0) =>
   new Intl.NumberFormat("en-BD", {
     style: "currency",
@@ -23,6 +23,7 @@ const tones = {
   new: "bg-[#bd8a85]",
   contacted: "bg-[#7b9ab0]",
   quoted: "bg-[#9c83b1]",
+  start: "bg-[#a95f65]",
   booked: "bg-[#7d9b72]",
   closed: "bg-[#aaa29a]",
 };
@@ -211,13 +212,13 @@ export default function AdminReports() {
               {STATUSES.map((status, index) => {
                 const count = stats.counts[status];
                 const height = loading ? 44 + (index % 3) * 24 : count ? Math.max(7, (count / maxCount) * 138) : 0;
-                const x = 74 + index * 108;
+                const x = 70 + index * 90;
                 const y = 188 - height;
                 return (
                   <g key={status}>
                     <title>{`${status}: ${loading ? "loading" : count} requests`}</title>
                     {count > 0 && !loading && <text x={x + 25} y={y - 9} textAnchor="middle" fill="#655953" fontSize="11" fontWeight="600">{count}</text>}
-                    <rect x={x} y={y} width="50" height={height} rx="8" fill={loading ? "#e9e5df" : status === "new" ? "#bd8a85" : status === "contacted" ? "#7b9ab0" : status === "quoted" ? "#9c83b1" : status === "booked" ? "#7d9b72" : "#aaa29a"} />
+                    <rect x={x} y={y} width="50" height={height} rx="8" fill={loading ? "#e9e5df" : status === "new" ? "#bd8a85" : status === "contacted" ? "#7b9ab0" : status === "quoted" ? "#9c83b1" : status === "start" ? "#a95f65" : status === "booked" ? "#7d9b72" : "#aaa29a"} />
                     <text x={x + 25} y="213" textAnchor="middle" fill="#756c65" fontSize="10" fontWeight="500">{status}</text>
                     <text x={x + 25} y="230" textAnchor="middle" fill="#a09890" fontSize="9">{requests.length ? `${Math.round((count / requests.length) * 100)}%` : "0%"}</text>
                   </g>
